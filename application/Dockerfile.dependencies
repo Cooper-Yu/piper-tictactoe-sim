@@ -1,0 +1,6 @@
+FROM ros@sha256:fea7dd1577580a53209dc2e9456cd8d6ef13704a09a8f12914e0867f6861ea9a
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-pip python3-yaml python3-requests python3-numpy python3-opencv ros-humble-cv-bridge ros-humble-moveit ros-humble-control-msgs ros-humble-ros-gz-bridge ignition-fortress libgl1-mesa-dri && rm -rf /var/lib/apt/lists/*
+RUN useradd --create-home --uid 1000 sim
+USER sim
+RUN python3 -m pip install --user torch==2.13.0 torchvision==0.28.0 --index-url https://download.pytorch.org/whl/cpu && python3 -m pip install --user packaging==24.2 numpy==1.26.4 opencv-python==4.11.0.86 ultralytics==8.4.138

@@ -1,0 +1,284 @@
+{
+  "status": "EMPIRICAL_OBSERVATIONS_NOT_IDENTIFIED_DYNAMICS",
+  "source_date": "2026-11-21",
+  "velocity_acceleration_changed_together": true,
+  "caveats": [
+    "No pressure sensor or calibrated optical density",
+    "One setup and limited repetitions; not general robot dynamics",
+    "FK encoder deviations are not a measurement of ink geometry"
+  ],
+  "rows": [
+    {
+      "label": "20-H-long-LR",
+      "scaling": 0.2,
+      "action_seconds": 27.59388108100029,
+      "commanded_line_mm": 133.28026719750622,
+      "matched_samples": 154,
+      "central96_percent_max_bow_mm": 0.31395502508370454,
+      "central96_percent_p95_bow_mm": 0.25596044794415374,
+      "central96_percent_lateral_peak_to_peak_mm": 0.60528376418203,
+      "central96_percent_z_min_mm": -0.41093141106493536,
+      "central96_percent_z_max_mm": 0.7737616908636558,
+      "central96_percent_z_peak_to_peak_mm": 1.1846931019285911,
+      "draw_window_seconds": 5.684021234512329,
+      "stroke_segments": [
+        "1_draw"
+      ]
+    },
+    {
+      "label": "20-V-long-TB",
+      "scaling": 0.2,
+      "action_seconds": 25.750996385999315,
+      "commanded_line_mm": 171.5047933163345,
+      "matched_samples": 173,
+      "central96_percent_max_bow_mm": 0.5664112196343234,
+      "central96_percent_p95_bow_mm": 0.391007388373202,
+      "central96_percent_lateral_peak_to_peak_mm": 0.8607782583802959,
+      "central96_percent_z_min_mm": -0.5328181823786027,
+      "central96_percent_z_max_mm": 0.4028125939286309,
+      "central96_percent_z_peak_to_peak_mm": 0.9356307763072336,
+      "draw_window_seconds": 6.733983993530273,
+      "stroke_segments": [
+        "1_draw"
+      ]
+    },
+    {
+      "label": "40-H-long-LR",
+      "scaling": 0.4,
+      "action_seconds": 17.382873197999288,
+      "commanded_line_mm": 133.28028949267275,
+      "matched_samples": 95,
+      "central96_percent_max_bow_mm": 0.3803590304071095,
+      "central96_percent_p95_bow_mm": 0.31072980646648707,
+      "central96_percent_lateral_peak_to_peak_mm": 0.7900967832111796,
+      "central96_percent_z_min_mm": -0.4856629185129857,
+      "central96_percent_z_max_mm": 0.8841930976881407,
+      "central96_percent_z_peak_to_peak_mm": 1.3698560162011264,
+      "draw_window_seconds": 2.808004140853882,
+      "stroke_segments": [
+        "1_draw"
+      ]
+    },
+    {
+      "label": "40-V-long-TB",
+      "scaling": 0.4,
+      "action_seconds": 15.954431218000536,
+      "commanded_line_mm": 171.50480148448287,
+      "matched_samples": 102,
+      "central96_percent_max_bow_mm": 0.5895504066355705,
+      "central96_percent_p95_bow_mm": 0.5354037085942895,
+      "central96_percent_lateral_peak_to_peak_mm": 0.8737264104712872,
+      "central96_percent_z_min_mm": -0.4520244725250422,
+      "central96_percent_z_max_mm": 0.4232060264610926,
+      "central96_percent_z_peak_to_peak_mm": 0.8752304989861348,
+      "draw_window_seconds": 3.3139941692352295,
+      "stroke_segments": [
+        "1_draw"
+      ]
+    },
+    {
+      "label": "60-H-long-LR",
+      "scaling": 0.6,
+      "action_seconds": 13.975556167002651,
+      "commanded_line_mm": 133.28016484783876,
+      "matched_samples": 72,
+      "central96_percent_max_bow_mm": 0.4884691672563884,
+      "central96_percent_p95_bow_mm": 0.4156602871388772,
+      "central96_percent_lateral_peak_to_peak_mm": 0.7249773148361649,
+      "central96_percent_z_min_mm": -0.6770743147655744,
+      "central96_percent_z_max_mm": 1.3360082680755336,
+      "central96_percent_z_peak_to_peak_mm": 2.013082582841108,
+      "draw_window_seconds": 1.862015962600708,
+      "stroke_segments": [
+        "1_draw"
+      ]
+    },
+    {
+      "label": "60-V-long-TB",
+      "scaling": 0.6,
+      "action_seconds": 12.947014728997601,
+      "commanded_line_mm": 171.50477975097476,
+      "matched_samples": 78,
+      "central96_percent_max_bow_mm": 1.020524523495087,
+      "central96_percent_p95_bow_mm": 0.9454484429085617,
+      "central96_percent_lateral_peak_to_peak_mm": 2.2713345556882594,
+      "central96_percent_z_min_mm": -0.4207655927978282,
+      "central96_percent_z_max_mm": 0.40593596983437563,
+      "central96_percent_z_peak_to_peak_mm": 0.8267015626322038,
+      "draw_window_seconds": 2.1439952850341797,
+      "stroke_segments": [
+        "1_draw"
+      ]
+    },
+    {
+      "label": "80-H-long-LR",
+      "scaling": 0.8,
+      "action_seconds": 12.081812953998451,
+      "commanded_line_mm": 133.28016152421375,
+      "matched_samples": 63,
+      "central96_percent_max_bow_mm": 0.5019344293798292,
+      "central96_percent_p95_bow_mm": 0.3707189830454089,
+      "central96_percent_lateral_peak_to_peak_mm": 0.9669476006566634,
+      "central96_percent_z_min_mm": -0.2496155454332627,
+      "central96_percent_z_max_mm": 2.0004282128481545,
+      "central96_percent_z_peak_to_peak_mm": 2.250043758281417,
+      "draw_window_seconds": 1.3440046310424805,
+      "stroke_segments": [
+        "1_draw"
+      ]
+    },
+    {
+      "label": "80-V-long-TB",
+      "scaling": 0.8,
+      "action_seconds": 11.567025353000645,
+      "commanded_line_mm": 171.50478249587766,
+      "matched_samples": 67,
+      "central96_percent_max_bow_mm": 1.8124127854583052,
+      "central96_percent_p95_bow_mm": 1.7195055189411712,
+      "central96_percent_lateral_peak_to_peak_mm": 3.7292264613376647,
+      "central96_percent_z_min_mm": -0.29431076589545024,
+      "central96_percent_z_max_mm": 0.4099716700221856,
+      "central96_percent_z_peak_to_peak_mm": 0.7042824359176358,
+      "draw_window_seconds": 1.6080102920532227,
+      "stroke_segments": [
+        "1_draw"
+      ]
+    },
+    {
+      "label": "100-H-long-LR",
+      "scaling": 1.0,
+      "action_seconds": 10.849075355999958,
+      "commanded_line_mm": 133.28013480005635,
+      "matched_samples": 54,
+      "central96_percent_max_bow_mm": 0.5778263246118925,
+      "central96_percent_p95_bow_mm": 0.4390516132769575,
+      "central96_percent_lateral_peak_to_peak_mm": 1.0720810720382121,
+      "central96_percent_z_min_mm": -0.02935294601660865,
+      "central96_percent_z_max_mm": 2.250225565017222,
+      "central96_percent_z_peak_to_peak_mm": 2.2795785110338307,
+      "draw_window_seconds": 1.1039676666259766,
+      "stroke_segments": [
+        "1_draw"
+      ]
+    },
+    {
+      "label": "100-V-long-TB",
+      "scaling": 1.0,
+      "action_seconds": 10.534940165001899,
+      "commanded_line_mm": 171.50477612385933,
+      "matched_samples": 60,
+      "central96_percent_max_bow_mm": 3.4436884705533606,
+      "central96_percent_p95_bow_mm": 3.202496565230219,
+      "central96_percent_lateral_peak_to_peak_mm": 7.349267055858394,
+      "central96_percent_z_min_mm": -0.21718812522295017,
+      "central96_percent_z_max_mm": 0.4402602896750596,
+      "central96_percent_z_peak_to_peak_mm": 0.6574484148980098,
+      "draw_window_seconds": 1.28000807762146,
+      "stroke_segments": [
+        "1_draw"
+      ]
+    },
+    {
+      "label": "45-H-long-LR",
+      "scaling": 0.45,
+      "action_seconds": 16.556615076002345,
+      "commanded_line_mm": 133.28077688908402,
+      "matched_samples": 87,
+      "central96_percent_max_bow_mm": 0.37210596807002005,
+      "central96_percent_p95_bow_mm": 0.31301164177866597,
+      "central96_percent_lateral_peak_to_peak_mm": 0.7772408720488795,
+      "central96_percent_z_min_mm": -0.5539175348022729,
+      "central96_percent_z_max_mm": 1.0269840027727628,
+      "central96_percent_z_peak_to_peak_mm": 1.5809015375750357,
+      "draw_window_seconds": 2.5199992656707764,
+      "stroke_segments": [
+        "1_draw"
+      ]
+    },
+    {
+      "label": "45-V-long-TB",
+      "scaling": 0.45,
+      "action_seconds": 15.182410024001001,
+      "commanded_line_mm": 171.5047804147569,
+      "matched_samples": 95,
+      "central96_percent_max_bow_mm": 0.6586963182559556,
+      "central96_percent_p95_bow_mm": 0.5230265452003211,
+      "central96_percent_lateral_peak_to_peak_mm": 1.333484512833688,
+      "central96_percent_z_min_mm": -0.38743840515359507,
+      "central96_percent_z_max_mm": 0.39120137476378325,
+      "central96_percent_z_peak_to_peak_mm": 0.7786397799173783,
+      "draw_window_seconds": 2.952000617980957,
+      "stroke_segments": [
+        "1_draw"
+      ]
+    },
+    {
+      "label": "50-H-long-LR",
+      "scaling": 0.5,
+      "action_seconds": 15.347158500997466,
+      "commanded_line_mm": 133.28013969548678,
+      "matched_samples": 80,
+      "central96_percent_max_bow_mm": 0.3486992988464438,
+      "central96_percent_p95_bow_mm": 0.31488303956980557,
+      "central96_percent_lateral_peak_to_peak_mm": 0.7866600641538062,
+      "central96_percent_z_min_mm": -0.6977556533338813,
+      "central96_percent_z_max_mm": 0.9433435068277041,
+      "central96_percent_z_peak_to_peak_mm": 1.6410991601615854,
+      "draw_window_seconds": 2.2840089797973633,
+      "stroke_segments": [
+        "1_draw"
+      ]
+    },
+    {
+      "label": "50-V-long-TB",
+      "scaling": 0.5,
+      "action_seconds": 14.340983279998909,
+      "commanded_line_mm": 171.50478441407134,
+      "matched_samples": 89,
+      "central96_percent_max_bow_mm": 0.7538122751860494,
+      "central96_percent_p95_bow_mm": 0.6291811568350213,
+      "central96_percent_lateral_peak_to_peak_mm": 1.580042859999159,
+      "central96_percent_z_min_mm": -0.40858169359300756,
+      "central96_percent_z_max_mm": 0.37893763716365103,
+      "central96_percent_z_peak_to_peak_mm": 0.7875193307566586,
+      "draw_window_seconds": 2.6300151348114014,
+      "stroke_segments": [
+        "1_draw"
+      ]
+    },
+    {
+      "label": "55-H-long-LR",
+      "scaling": 0.55,
+      "action_seconds": 14.543585958999756,
+      "commanded_line_mm": 133.2801970925595,
+      "matched_samples": 77,
+      "central96_percent_max_bow_mm": 0.45842210067412525,
+      "central96_percent_p95_bow_mm": 0.286309087071015,
+      "central96_percent_lateral_peak_to_peak_mm": 0.8046477425735212,
+      "central96_percent_z_min_mm": -0.44951707815663045,
+      "central96_percent_z_max_mm": 1.466140851559633,
+      "central96_percent_z_peak_to_peak_mm": 1.9156579297162635,
+      "draw_window_seconds": 2.023986577987671,
+      "stroke_segments": [
+        "1_draw"
+      ]
+    },
+    {
+      "label": "55-V-long-TB",
+      "scaling": 0.55,
+      "action_seconds": 13.657465460000822,
+      "commanded_line_mm": 171.50478671837024,
+      "matched_samples": 83,
+      "central96_percent_max_bow_mm": 0.9082372046327745,
+      "central96_percent_p95_bow_mm": 0.7751336310289991,
+      "central96_percent_lateral_peak_to_peak_mm": 1.9231581534934206,
+      "central96_percent_z_min_mm": -0.34834761041288576,
+      "central96_percent_z_max_mm": 0.34025329455414366,
+      "central96_percent_z_peak_to_peak_mm": 0.6886009049670294,
+      "draw_window_seconds": 2.396008014678955,
+      "stroke_segments": [
+        "1_draw"
+      ]
+    }
+  ]
+}

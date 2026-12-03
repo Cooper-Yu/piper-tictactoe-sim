@@ -1,0 +1,12 @@
+.env
+models/
+build/
+install/
+log/
+runtime_logs/
+verification/
+**/__pycache__/
+*.py[cod]
+.venv/
+application/source.tar.gz
+simulation/simulation/generated/

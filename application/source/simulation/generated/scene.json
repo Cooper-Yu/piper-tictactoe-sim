@@ -1,0 +1,114 @@
+{
+  "board": {
+    "center_x": 0.22781344888314597,
+    "center_y": 0.00695893111801298,
+    "width": 0.13800363476103697,
+    "height": 0.17700523922875336,
+    "surface_z": 0.126,
+    "drawing_link6_z": 0.206,
+    "hover_link6_z": 0.216,
+    "transfer_link6_z": 0.216,
+    "outer_width": 0.174,
+    "outer_height": 0.241,
+    "body_thickness": 0.01,
+    "screen_offset_y": 0.009,
+    "screen_offset_z": 0.007,
+    "reset_offset_y": -0.1076961,
+    "reset_offset_z": 0.01,
+    "reset_radius": 0.006,
+    "status": "XY_AND_LINK6_Z_MEASURED; TABLET_SIZE_FROM_PRIOR_REFERENCE; SURFACE_Z_DERIVED_FROM_ESTIMATED_TOOL",
+    "tip_offset": 0.08,
+    "reset_xyz": [
+      0.22781344888314597,
+      -0.10973716888198702,
+      0.129
+    ]
+  },
+  "tool": {
+    "tip_offset_m": 0.08,
+    "nib_friction": 0.0,
+    "contact_status": "FRICTIONLESS_IDEAL_SERVO_CONTACT_NOT_MEASURED_PEN_FRICTION",
+    "status": "DISPLAY_RECONSTRUCTION_NOT_PHYSICALLY_MEASURED",
+    "source": "Existing self-authored presentation render-cartesian-model.py sections",
+    "sections": [
+      {
+        "name": "holder_mount",
+        "z0": 0.003,
+        "z1": 0.031,
+        "a0": 0.019,
+        "b0": 0.017,
+        "a1": 0.018,
+        "b1": 0.016,
+        "rgba": ".21 .23 .20 1"
+      },
+      {
+        "name": "holder_body",
+        "z0": 0.031,
+        "z1": 0.063,
+        "a0": 0.018,
+        "b0": 0.016,
+        "a1": 0.014,
+        "b1": 0.014,
+        "rgba": ".40 .42 .30 1"
+      },
+      {
+        "name": "pen_shaft",
+        "z0": 0.063,
+        "z1": 0.072,
+        "a0": 0.005,
+        "b0": 0.005,
+        "a1": 0.004,
+        "b1": 0.004,
+        "rgba": ".12 .58 .71 1"
+      },
+      {
+        "name": "pen_nib",
+        "z0": 0.072,
+        "z1": 0.08,
+        "a0": 0.004,
+        "b0": 0.004,
+        "a1": 0.0008,
+        "b1": 0.0008,
+        "rgba": ".12 .54 .67 1"
+      }
+    ]
+  },
+  "camera": {
+    "width": 848,
+    "height": 480,
+    "fps": 10,
+    "offset_from_board_anchor": [
+      -0.001605,
+      0.199552,
+      0.183527
+    ],
+    "rpy": [
+      0,
+      0.785379,
+      -1.57
+    ],
+    "horizontal_fov": 1.3962634,
+    "status": "RGB_ONLY; OFFICIAL_SIM_RELATIVE_CAMERA_SETTINGS; ADAPTED_TO_OWN_BOARD_HEIGHT; NO_REAL_CAMERA_TO_BASE_CALIBRATION",
+    "position": [
+      0.22620844888314598,
+      0.197510931118013,
+      0.302527
+    ]
+  },
+  "initial_joints": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "clear_joints": [
+    0.03053955183751983,
+    1.4259716736650292,
+    -0.8383538777462016,
+    8.3510359323756e-06,
+    1.0703821249616345,
+    0.030528694938847516
+  ]
+}

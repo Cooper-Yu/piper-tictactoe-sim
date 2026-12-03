@@ -1,0 +1,27 @@
+/* Drawing-plane tools reuse the Robot Studio shell, typography and controls. */
+.drawing-calibration { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 16px; scroll-margin-top: 100px; }
+.drawing-calibration-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 42px); }
+.calibration-height, .calibration-camera-row, .calibration-export { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.calibration-height > :first-child, .calibration-camera-row > :first-child, .calibration-export > :first-child { flex: 1 1 180px; }
+.calibration-height output { font: 16px var(--mono); color: var(--teal); }
+.drawing-corner-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 20px; }
+.drawing-corner-map { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 10px; position: relative; padding: 10px 0; }
+.drawing-corner-map .drawing-surface { position: absolute; inset: 22px 15%; z-index: 0; }
+.drawing-corner-map button { position: relative; z-index: 1; display: grid; gap: 4px; text-align: left; background: var(--paper); }
+.drawing-corner-map button[data-saved="true"] { border-color: var(--teal); }
+.drawing-corner-map button[data-saved="true"] > span { color: var(--teal); }
+.drawing-corner-map small { font-family: var(--mono); overflow-wrap: anywhere; }
+.drawing-calibration-guide { border-inline-start: 1px solid var(--border); padding-inline-start: 18px; }
+.calibration-export { border-top: 1px solid var(--border); padding-top: 12px; }
+.calibration-details { margin-top: 12px; }
+.calibration-details pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 220px; overflow: auto; font: 12px/1.5 var(--mono); margin-block: 10px; }
+#calibration-message[data-error="true"] { color: #a8373d; }
+#calibration-overlay { position: absolute; inset: 0; pointer-events: none; }
+.view:has(#calibration-overlay:not([hidden])) { outline: 2px solid var(--teal); outline-offset: 3px; }
+@media (max-width: 480px) {
+  .drawing-corner-layout { grid-template-columns: minmax(0, 1fr); }
+  .drawing-calibration-guide { border-inline-start: 0; border-top: 1px solid var(--border); padding: 10px 0 0; }
+}
+@media (max-width: 760px) {
+  .drawing-calibration-content { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,10 @@
+# Apply after the matching OS Compose file to use locally built images.
+services:
+  simulation:
+    image: piper-simulation:source
+    build:
+      context: ./simulation
+  application:
+    image: piper-application:source
+    build:
+      context: ./application

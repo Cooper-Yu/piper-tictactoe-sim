@@ -1,0 +1,4 @@
+Piper TicTacToe Simulation Application
+Copyright Cooper / Yu Ge. Distributed under AGPL-3.0-only.
+Retained upstream Apache-2.0 notices are in licenses/. ROS, Gazebo, PyTorch and other installed dependencies retain their own licenses and notices.
+Model weights are not included; see Cooper1112/yolo26n-xo-detection on Hugging Face.

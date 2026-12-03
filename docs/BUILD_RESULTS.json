@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-03",
+  "checks": [
+    {
+      "check": "compose-wsl",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "compose.yaml",
+        "config",
+        "--quiet"
+      ],
+      "exit": 0,
+      "seconds": 0.06
+    },
+    {
+      "check": "compose-windows",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "compose.windows.yaml",
+        "config",
+        "--quiet"
+      ],
+      "exit": 0,
+      "seconds": 0.06
+    },
+    {
+      "check": "compose-source",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "compose.yaml",
+        "-f",
+        "compose.source.yaml",
+        "config",
+        "--quiet"
+      ],
+      "exit": 0,
+      "seconds": 0.06
+    },
+    {
+      "check": "package-source",
+      "command": [
+        "python3",
+        "tools/package_source.py"
+      ],
+      "exit": 0,
+      "seconds": 0.11
+    },
+    {
+      "check": "build-simulation",
+      "command": [
+        "docker",
+        "build",
+        "-t",
+        "piper-simulation:source",
+        "./simulation"
+      ],
+      "exit": 0,
+      "seconds": 3.52
+    },
+    {
+      "check": "build-application",
+      "command": [
+        "docker",
+        "build",
+        "-t",
+        "piper-application:source",
+        "./application"
+      ],
+      "exit": 0,
+      "seconds": 153.14
+    }
+  ],
+  "smoke": {
+    "project": "piper-github-source-38a3a756",
+    "passed": true,
+    "fresh_joint_feedback": true,
+    "canvas_ready": true,
+    "stop_exits": [
+      {
+        "service": "application",
+        "exit": 143,
+        "oom": false
+      },
+      {
+        "service": "simulation",
+        "exit": 143,
+        "oom": false
+      }
+    ],
+    "cleanup_exit": 0,
+    "temporary_model_removed": true
+  }
+}

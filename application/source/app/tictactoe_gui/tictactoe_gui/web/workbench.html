@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Robot calibration workbench</title><link rel="stylesheet" href="workbench.css"><link rel="stylesheet" href="calibration.css"><script src="workbench.js" defer></script><script src="calibration.js" defer></script><script src="/studio-links.js" defer></script></head>
+<body>
+<header class="studio-nav">
+  <a class="brand" href="./"><span class="studio-mark" aria-hidden="true"></span>Robot Studio</a>
+  <nav class="studio-tabs" aria-label="Workspaces"><a href="./" aria-current="page">Calibration</a><a id="arena-nav" href="game/">Arena</a><a id="canvas-nav" href="canvas">Canvas</a></nav>
+  <div class="studio-actions">
+    <span id="connection" class="badge" role="status">Connecting…</span>
+    <button id="stop" class="stop" type="button">Stop motion</button>
+  </div>
+</header>
+<main>
+<h1 class="workbench-title">Robot calibration workbench</h1>
+<section class="source" aria-labelledby="observation">
+  <h2 id="observation">Observation</h2>
+  <label for="topic">Camera topic</label><select id="topic" aria-label="Camera topic"></select>
+  <button id="switch-camera" disabled>Switch</button><strong id="resolution">Waiting for image</strong>
+</section>
+<div class="workspace">
+<section class="panel vision"><div class="heading"><h3>Camera overview</h3><small>Drag to select a region</small></div><div class="view" id="raw-wrap"><canvas id="raw" width="424" height="240" aria-label="Camera overview, Drag to select a region"></canvas><canvas id="calibration-overlay" hidden aria-label="Selected RGB board corners"></canvas><span id="camera-badge" class="image-badge">Waiting for live camera</span></div><div class="caption"><span id="roi-label">Selection: Full image</span><button id="full-image" class="text-button">Full image</button></div><p id="camera-info" class="hint"></p></section>
+<section class="panel vision"><div class="heading"><h3>Region enhancement</h3><small id="enhancement-source">Full image</small></div><div class="view enhanced"><canvas id="enhanced" width="424" height="240" aria-label="Enhanced region"></canvas></div><div class="caption"><label for="enhancement-mode">Enhancement mode</label><select id="enhancement-mode"><option value="brightness">Brightness</option><option value="ink">Cyan ink enhancement</option></select></div><div class="ink-controls" id="ink-controls" hidden><div class="brightness"><label for="ink-strength">Enhancement strength <strong id="ink-strength-value">50</strong></label><input id="ink-strength" type="range" min="0" max="100" value="50"></div><div class="brightness"><label for="ink-tolerance">Color tolerance <strong id="ink-tolerance-value">20</strong></label><input id="ink-tolerance" type="range" min="5" max="45" value="20"></div></div><div class="brightness" id="brightness-controls"><label for="brightness">Brightness <strong id="beta">0</strong></label><input id="brightness" type="range" min="-255" max="255" value="0"></div><div class="caption"><span>Aspect ratio preserved</span><button id="neutral" class="text-button">Reset brightness</button></div><p class="hint" id="enhancement-hint">Brightness adjustment improves visibility but cannot restore missing detail.</p></section>
+<section class="panel movement"><div class="heading"><h2>Robot control</h2><small><code>base_link</code></small></div>
+<h3>Manual jogging</h3>
+<div class="move-grid">
+  <svg class="axes" viewBox="0 0 80 68" role="img" aria-label="Schematic coordinate axes for base_link">
+    <path d="M34 42 67 51l-6-6m6 6-8 2" stroke="#aa494d"/><text x="68" y="64" fill="#aa494d">X</text>
+    <path d="M34 42 10 57l8-1m-8 1 4-6" stroke="#307352"/><text x="3" y="67" fill="#307352">Y</text>
+    <path d="M34 42V9l-4 7m4-7 4 7" stroke="#436b9e"/><text x="43" y="15" fill="#436b9e">Z</text>
+  </svg>
+  <div class="jog" role="group" aria-label="Base frame XY jogging">
+    <button class="up" data-axis="y" data-sign="1" disabled>Y +</button>
+    <button class="left" data-axis="x" data-sign="-1" disabled>X −</button>
+    <span aria-hidden="true">XY</span>
+    <button class="right" data-axis="x" data-sign="1" disabled>X +</button>
+    <button class="down" data-axis="y" data-sign="-1" disabled>Y −</button>
+  </div>
+  <div class="jog-z" role="group" aria-label="Base frame Z jogging">
+    <button data-axis="z" data-sign="1" disabled>Z +</button>
+    <button data-axis="z" data-sign="-1" disabled>Z −</button>
+  </div>
+  <div class="settings"><label>Step distance<select id="step"><option value="0.0005">0.5 mm</option><option value="0.001" selected>1 mm</option><option value="0.002">2 mm</option><option value="0.005">5 mm</option><option value="0.01">10 mm</option><option value="0.02">20 mm</option></select></label><label>Travel speed scaling<select id="speed"><option value="0.05">5%</option><option value="0.1" selected>10%</option><option value="0.2">20%</option><option value="0.3">30%</option></select></label><span class="hint">☑ Keep current tool orientation</span></div></div><section class="planning"><h3>Motion planning</h3><div class="preset"><label for="preset">Preset</label><select id="preset"><option>zero</option><option selected>clear</option><option>clear2</option></select><button id="plan-preset" disabled>Plan motion</button><button id="execute" class="primary" disabled>Execute plan</button></div><p id="plan-label" class="hint" role="status">No pending plan</p></section><div class="preset"><button id="reset-cycle" disabled>Reset</button><small>216 mm ↔ 206.97 mm · Press and retract 100%</small></div><details id="drawing-test" hidden><summary>Drawing test</summary><div class="preset" id="real-drawing"><label>Real robot drawing<select id="draw-shape"><option value="x">X</option><option value="o">O</option><option value="grid">3x3 grid</option></select></label><label>Size mm<input id="draw-size" type="number" min="8" max="60" step="1" value="12"></label><label>Drawing speed scaling<select id="draw-speed"><option value="0.45" selected>45%</option></select></label><button id="draw" disabled>Draw at canvas center</button></div><p class="hint" id="drawing-hint">X size is its side length, O size is its diameter, and grid size is the full side length. Keep the validated pen mounting and board placement.</p></details><p class="hint">Each jog click executes one step. Execute preset and recorded-pose plans separately.</p></section>
+<section class="panel pose"><div class="heading"><h2>Live robot pose</h2><small id="feedback">Waiting for feedback</small></div>
+<p class="frame"><code>base_link → link6</code></p>
+<div class="telemetry">
+  <section><h3>Position <small>mm</small></h3><dl>
+    <div><dt>X</dt><dd id="px">—</dd></div><div><dt>Y</dt><dd id="py">—</dd></div><div><dt>Z</dt><dd id="pz">—</dd></div>
+  </dl></section>
+  <section><h3>Orientation <small>deg</small></h3><dl>
+    <div><dt>Roll</dt><dd id="roll">—</dd></div><div><dt>Pitch</dt><dd id="pitch">—</dd></div><div><dt>Yaw</dt><dd id="yaw">—</dd></div>
+  </dl></section>
+</div>
+<details><summary>Joint positions</summary><div id="joints"></div><p id="quaternion" class="hint"></p></details>
+<div class="record-controls"><label for="record-name">Record name</label><div><input id="record-name" list="record-options" value="Reset" maxlength="80"><datalist id="record-options"><option value="Reset"><option value="Top left"><option value="Top right"><option value="Bottom right"><option value="Bottom left"></datalist><button id="record" class="primary" disabled>Save pose &amp; screenshot</button></div><label class="check"><input type="checkbox" id="overwrite"> Overwrite existing record</label><p class="hint">Save actual joint positions after settling, link6 pose and time-matched camera screenshot.</p></div></section>
+<section class="panel records"><div class="heading"><h2>Clearance pose map</h2><small id="record-count">0 / 5 recorded</small></div><div class="calibration-layout"><div id="records" class="calibration-map" aria-label="Schematic of board clearance poses"></div><aside class="saved-record"><h3 id="saved-title">Reset</h3><p id="saved-state" class="hint">Not recorded</p><dl id="saved-values" class="saved-values"></dl><img id="saved-image" hidden alt=""></aside></div><div id="additional" hidden><h3>Additional records</h3><div id="additional-records"></div></div><div class="record-detail"><div><button id="return" disabled>Plan return</button><button id="delete" class="danger" disabled>Delete record</button></div></div><p class="hint">Corner markers represent clearance poses. Calibrate the drawing plane, pen offset and safety margins separately.</p></section>
+
+<section class="panel drawing-calibration" id="drawing-calibration" hidden aria-labelledby="drawing-calibration-title">
+  <div class="heading"><h2 id="drawing-calibration-title">Drawing calibration</h2><small id="calibration-count">0 / 4 corners</small></div>
+  <p class="hint">Use the shared camera and robot controls above. Drawing-plane records are separate from clearance poses.</p>
+  <div class="drawing-calibration-content"><div>
+  <div class="calibration-height">
+    <div><h3>Drawing height</h3><p class="hint">Approach in small Z steps and confirm contact with a test stroke.</p></div>
+    <output id="calibration-height-value">Not recorded</output>
+    <button id="calibration-height" disabled>Record current height</button>
+  </div>
+  <div class="drawing-corner-layout">
+    <div class="drawing-corner-map" role="group" aria-label="Drawing plane corners">
+      <span class="drawing-surface">Drawing plane</span>
+      <button data-calibration-corner="TL" disabled><span>Top left</span><small>Not recorded</small></button>
+      <button data-calibration-corner="TR" disabled><span>Top right</span><small>Not recorded</small></button>
+      <button data-calibration-corner="BL" disabled><span>Bottom left</span><small>Not recorded</small></button>
+      <button data-calibration-corner="BR" disabled><span>Bottom right</span><small>Not recorded</small></button>
+    </div>
+    <aside class="drawing-calibration-guide"><h3>Record the drawing plane</h3><p class="hint">Keep the pen pointing down at the recorded height. Move to each corner, wait for the robot to settle, then record.</p><p class="hint">Screen axes: negative X to the right, positive Y downward.</p></aside>
+  </div>
+  </div><div>
+  <div class="calibration-camera-row"><div><h3>RGB board region</h3><p class="hint" id="calibration-camera-state">No image corners selected</p></div><button id="calibration-camera-start" disabled>Select in camera overview</button><button id="calibration-camera-cancel" hidden>Cancel selection</button></div>
+  <p class="hint" id="calibration-message" role="status">Waiting for feedback</p>
+  <div class="calibration-export"><span id="calibration-save-state" class="hint">Record height and four corners to export.</span><button id="calibration-save" class="primary" disabled>Validate &amp; save profile</button></div>
+  <details class="calibration-details"><summary>Recorded values &amp; profile</summary><pre id="calibration-result">Loading records…</pre></details>
+  </div></div>
+</section>
+</div><p id="storage" class="storage"></p><footer><span id="status" role="status">Connecting</span><button id="ack-recovery" hidden disabled>Acknowledge recovery</button><span id="environment-label">ROS 2 / MoveIt 2</span></footer><div id="toast" role="alert" hidden></div>
+</main></body></html>

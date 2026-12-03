@@ -1,0 +1,12 @@
+{
+  "simulation": {
+    "image": "cooper992/piper-tictactoe-simulation:0.2.2-cpu-ogre1",
+    "image_id": "sha256:9cb0a69e2a94f17bb991a8c76168a5ba0d66db310d59a957c457dabdd0cd9f0b",
+    "method": "docker cp from a created, never started container"
+  },
+  "application": {
+    "release": "0.1.2-sim-cpu",
+    "method": "copy of published corresponding source staging"
+  },
+  "upstream_piper_commit": "017ffefa64511bc6325bd77ddc4e16065c152051"
+}

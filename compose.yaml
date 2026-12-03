@@ -1,0 +1,61 @@
+name: piper-studio-sim
+services:
+  simulation:
+    image: cooper992/piper-tictactoe-simulation:0.2.2-cpu-ogre1
+    init: true
+    stop_grace_period: 20s
+    cpus: 8
+    mem_limit: 8g
+    pids_limit: 512
+    shm_size: 512m
+    ipc: shareable
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      ROS_DOMAIN_ID: "189"
+      ROS_LOCALHOST_ONLY: "1"
+      IGN_PARTITION: piper-studio-simulation
+    volumes:
+      - type: bind
+        source: /tmp/.X11-unix
+        target: /tmp/.X11-unix
+        read_only: true
+    ports:
+      - "127.0.0.1:${PIPER_CALIBRATION_PORT:-20880}:18880"
+      - "127.0.0.1:${PIPER_CANVAS_PORT:-20881}:18881"
+    healthcheck:
+      test: ["CMD", "bash", "support/container-health.bash"]
+      interval: 10s
+      timeout: 8s
+      retries: 12
+    logging: &logging
+      driver: json-file
+      options: {max-size: "10m", max-file: "2"}
+  application:
+    image: cooper992/piper-tictactoe-application:0.1.2-sim-cpu
+    init: true
+    stop_grace_period: 20s
+    depends_on:
+      simulation: {condition: service_healthy}
+    network_mode: service:simulation
+    ipc: service:simulation
+    cpus: 3
+    mem_limit: 4g
+    pids_limit: 384
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      PIPER_CALIBRATION_PORT: "${PIPER_CALIBRATION_PORT:-20880}"
+      PIPER_CANVAS_PORT: "${PIPER_CANVAS_PORT:-20881}"
+      ROS_DOMAIN_ID: "189"
+      ROS_LOCALHOST_ONLY: "1"
+      IGN_PARTITION: piper-studio-simulation
+    volumes:
+      - type: bind
+        source: ./models
+        target: /opt/models
+        read_only: true
+      - application_data:/opt/piper-platform/runtime_logs
+    logging: *logging
+volumes:
+  application_data:
