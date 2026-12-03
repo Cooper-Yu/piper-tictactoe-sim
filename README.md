@@ -11,7 +11,7 @@ This release is simulation-only.
 
 ## Demonstrations
 
-Videos shown at 8¡Á playback.
+Videos shown at 8Ã— playback.
 
 ### Tic-tac-toe with live detection
 
