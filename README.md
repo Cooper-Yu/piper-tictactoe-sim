@@ -9,6 +9,22 @@ A browser application for drawing, calibration and tic-tac-toe in the Piper Gaze
 
 This release is simulation-only.
 
+## Demonstrations
+
+Videos shown at 8¡Á playback.
+
+### Tic-tac-toe with live detection
+
+The simulated robot draws the grid and plays a game, with live X/O detections in the camera view.
+
+https://github.com/user-attachments/assets/2c56c195-379e-4510-b2d8-7e52bc9b3645
+
+### Freehand drawing
+
+A heart drawn in Canvas and traced on the simulated tablet.
+
+https://github.com/user-attachments/assets/84678f48-59c4-4111-a341-774c038ea0d1
+
 ## Requirements
 
 - `linux/amd64` image.
