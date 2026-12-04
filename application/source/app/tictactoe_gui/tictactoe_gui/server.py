@@ -80,7 +80,11 @@ class CanvasSession:
                     width=getattr(self, 'width_mm', 144)/1000,
                     height=getattr(self, 'height_mm', 193)/1000,
                     flip=getattr(self, 'canvas_flip', True)) if kind == 'draw' else
-                    prepare_game_strokes(strokes) if kind == 'game_handwriting' else [])
+                    prepare_game_strokes(strokes,
+                        width=getattr(self, 'width_mm', 144)/1000,
+                        height=getattr(self, 'height_mm', 193)/1000,
+                        flip=getattr(self, 'canvas_flip', True))
+                    if kind == 'game_handwriting' else [])
         with self.lock:
             if self.state['busy'] or self.state['state'] in ('connecting', 'offline') or (
                     self.state['state'] == 'blocked' and kind not in ('reset', 'game_resume')):

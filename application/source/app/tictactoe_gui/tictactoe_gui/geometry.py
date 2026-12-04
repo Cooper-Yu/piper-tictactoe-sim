@@ -100,9 +100,9 @@ def metric_distance(a, b, width, height):
     return math.hypot((a[0]-b[0])*width, (a[1]-b[1])*height)
 
 
-def prepare_game_strokes(strokes, width=.144, height=.193):
+def prepare_game_strokes(strokes, width=.144, height=.193, *, flip=True):
     """Map the playable grid preview to the inset simulation board, preserving strokes."""
-    prepared = prepare_strokes(strokes, width=width-.004, height=height-.004)
+    prepared = prepare_strokes(strokes, width=width-.004, height=height-.004, flip=flip)
     for part in prepared:
         # The grid already has a 2 mm outer inset. Undo the standalone canvas's
         # extra 1 mm inset so mouse coordinates and camera cell boundaries agree.

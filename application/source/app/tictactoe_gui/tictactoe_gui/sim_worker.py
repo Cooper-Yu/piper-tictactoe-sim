@@ -6,6 +6,7 @@ import os
 import queue
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 
@@ -43,6 +44,7 @@ def simulation_worker(session, *, fast_game=False, perception=None):
     driver = SimulationDriver(session.output, install_signal_handlers=False)
     driver.on_motion_progress = lambda progress: session.update(motion_progress=progress)
     renderer = None
+    recognition_pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix='camera-recognition')
     stopped = {'handled': False}
     frame = {'message': None, 'sequence': 0, 'last_preview': 0.0}
     bridge = CvBridge()
@@ -137,6 +139,12 @@ def simulation_worker(session, *, fast_game=False, perception=None):
                 return painted_path(poses, speed=self.draw_speed)
 
         class GameActions(DrawingActions):
+            def draw(self, strokes, **options):
+                if fast_game:
+                    return self.draw_fast(strokes, .032, **options)
+                return self._run(strokes, options.get('cancelled', lambda: False),
+                                 options.get('on_stage', lambda name: None))
+
             def draw_x(self, center=(.5, .5), size=.012, **options):
                 if not fast_game:
                     return super().draw_x(center, size, **options)
@@ -168,7 +176,8 @@ def simulation_worker(session, *, fast_game=False, perception=None):
                 return {'passed': True}
 
         actions = GameActions(canvas, driver)
-        game = GameCoordinator(actions, session.update, session.stop.is_set, flip=not platform)
+        game = GameCoordinator(actions, session.update, session.stop.is_set,
+                               flip=not platform, draw_winning_line=True)
 
         def read_player_mark(baseline):
             gate = StablePlayerMove(baseline, game.active_mark)
@@ -180,13 +189,24 @@ def simulation_worker(session, *, fast_game=False, perception=None):
                 ready_at = time.monotonic() + .20
                 driver.until(lambda: time.monotonic() >= ready_at, 3)
                 sequence = frame["sequence"]
-                driver.until(lambda: frame["sequence"] > sequence, 3)
+                # The arm is already stationary at zero. CPU rendering / ROS image
+                # delivery can lag after accumulated ink; still require a new frame.
+                driver.until(lambda: frame["sequence"] > sequence, 10 if platform else 3)
+                sequence = frame["sequence"]
                 raw = bridge.imgmsg_to_cv2(frame["message"], "bgr8")
                 ok, encoded = cv2.imencode(".png", raw)
                 if not ok:
                     raise RuntimeError("Camera image encoding failed")
-                cells = perception.detect_cells(encoded.tobytes(), size=game.game.rows)
-                sequence = frame["sequence"]
+                # Keep ROS callbacks (including fresh camera and stop feedback)
+                # serviced while CPU inference runs. Sequence belongs to the
+                # captured input, not a newer frame received during inference.
+                recognition = recognition_pool.submit(
+                    perception.detect_cells, encoded.tobytes(), size=game.game.rows)
+                driver.until(lambda: recognition.done() or session.stop.is_set(), 20)
+                if session.stop.is_set():
+                    recognition.cancel()
+                    raise RuntimeError('Task stopped')
+                cells = recognition.result()
                 accepted_frames.append(dict(
                     sequence=sequence,
                     cells={f"{r+1},{c+1}": sorted(marks) for (r, c), marks in cells.items()},
@@ -377,6 +397,7 @@ def simulation_worker(session, *, fast_game=False, perception=None):
                 (session.output/f"job-{job['job']}.json").write_text(json.dumps(evidence, ensure_ascii=False))
                 session.jobs.task_done()
     finally:
+        recognition_pool.shutdown(wait=False, cancel_futures=True)
         if renderer:
             renderer.close()
         driver.client.destroy_timer(timer)
