@@ -32,7 +32,7 @@ services:
       driver: json-file
       options: {max-size: "10m", max-file: "2"}
   application:
-    image: cooper992/piper-tictactoe-application:0.1.2-sim-cpu
+    image: cooper992/piper-tictactoe-application:build-13-1753858018f7
     init: true
     stop_grace_period: 20s
     depends_on:

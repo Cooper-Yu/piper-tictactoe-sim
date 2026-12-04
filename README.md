@@ -71,6 +71,8 @@ The model is saved in `models/xo_newest.pt` and mounted read-only. Weights are n
 
 Compose automatically downloads both published images if they are missing locally.
 
+The Compose files select application `build-13-1753858018f7` and simulation `0.2.2-cpu-ogre1`.
+
 **Windows PowerShell:**
 
 ```powershell
@@ -141,6 +143,34 @@ docker compose -f compose.yaml down
 After `down`, use the `up -d --no-build` command above to recreate and start the services.
 
 For PowerShell, replace `compose.yaml` with `compose.windows.yaml`. These commands keep the images and named data volume, including application records and calibration. Restarting the simulation starts a fresh scene; `start` does not resume an interrupted drawing or game.
+
+## Update an existing installation
+
+From the same project directory, update the deployment files:
+
+```bash
+git pull --ff-only
+```
+
+If you downloaded a ZIP, replace `compose.yaml` and `compose.windows.yaml` in your
+existing project directory with the current repository versions instead.
+
+**Windows PowerShell:**
+
+```powershell
+docker compose -f compose.windows.yaml pull application
+docker compose -f compose.windows.yaml up -d --no-build
+```
+
+**Ubuntu WSL:**
+
+```bash
+docker compose -f compose.yaml pull application
+docker compose -f compose.yaml up -d --no-build
+```
+
+The named data volume retains calibration and application records. Starting the
+simulation again begins a fresh scene.
 
 ## Repository structure
 
