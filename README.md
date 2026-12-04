@@ -158,14 +158,14 @@ existing project directory with the current repository versions instead.
 **Windows PowerShell:**
 
 ```powershell
-docker compose -f compose.windows.yaml pull application
+docker compose -f compose.windows.yaml pull
 docker compose -f compose.windows.yaml up -d --no-build
 ```
 
 **Ubuntu WSL:**
 
 ```bash
-docker compose -f compose.yaml pull application
+docker compose -f compose.yaml pull
 docker compose -f compose.yaml up -d --no-build
 ```
 
