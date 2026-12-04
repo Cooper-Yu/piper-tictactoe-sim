@@ -20,7 +20,7 @@ def simulation_worker(session, *, fast_game=False, perception=None):
     import cv2
     from ament_index_python.packages import get_package_share_directory
     from cv_bridge import CvBridge, CvBridgeError
-    from rclpy.qos import qos_profile_sensor_data
+    from rclpy.qos import QoSProfile, ReliabilityPolicy
     from sensor_msgs.msg import Image
     import yaml
     from tictactoe_motion.canvas.board_canvas import BoardCanvas
@@ -75,8 +75,11 @@ def simulation_worker(session, *, fast_game=False, perception=None):
             stopped['handled'] = True
             driver.execution.stop.request()
     timer = driver.client.create_timer(.04, check_stop)
+    # The local ROS bridge offers RELIABLE images. Best-effort reception loses
+    # large RGB frames under container load; retain only the newest pending image.
+    camera_qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE)
     subscription = driver.client.create_subscription(
-        Image, '/camera1/image_raw', receive_camera, qos_profile_sensor_data)
+        Image, '/camera1/image_raw', receive_camera, camera_qos)
     driver.motion_guard = session.stop.is_set
     canvas = BoardCanvas(profile)
     session.width_mm = (canvas.x1-canvas.x0)*1000
@@ -360,7 +363,10 @@ def simulation_worker(session, *, fast_game=False, perception=None):
                 ready_at = time.monotonic() + .5
                 driver.until(lambda: time.monotonic() >= ready_at, 5)
                 frame['message'] = None
-                driver.until(lambda: frame['message'] is not None, 10)
+                try:
+                    driver.until(lambda: frame['message'] is not None, 10)
+                except TimeoutError as error:
+                    raise TimeoutError('No new camera image after final motion within 10 seconds') from error
                 cv2.imwrite(str(session.output/f"job-{job['job']}.png"),
                             bridge.imgmsg_to_cv2(frame['message'], 'bgr8'))
                 if kind.startswith('game_'):

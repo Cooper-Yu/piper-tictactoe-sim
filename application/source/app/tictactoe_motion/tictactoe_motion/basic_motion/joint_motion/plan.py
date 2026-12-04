@@ -20,7 +20,12 @@ def replay(driver, name):
 
 
 def named_target(driver, name):
-    service = driver.client.create_client(GetParameters, '/move_group/get_parameters')
+    # Reuse the client: repeated named moves must not accumulate DDS endpoints
+    # or rediscover a fresh response reader for every parameter request.
+    key = 'move_group_parameters'
+    if key not in driver.services:
+        driver.services[key] = driver.client.create_client(GetParameters, '/move_group/get_parameters')
+    service = driver.services[key]
     driver.until(service.service_is_ready)
     request = GetParameters.Request(names=['robot_description_semantic'])
     xml = driver.result(service.call_async(request)).values[0].string_value
